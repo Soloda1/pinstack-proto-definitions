@@ -15,6 +15,10 @@ service PostService {
   rpc ListPostsByAuthors(ListPostsByAuthorsRequest) returns (ListPostsByAuthorsResponse) {}
   rpc UpdatePost(UpdatePostRequest) returns (Post) {}
   rpc DeletePost(DeletePostRequest) returns (google.protobuf.Empty) {}
+  rpc CreateComment(CreateCommentRequest) returns (Comment) {}
+  rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse) {}
+  rpc UpdateComment(UpdateCommentRequest) returns (Comment) {}
+  rpc DeleteComment(DeleteCommentRequest) returns (google.protobuf.Empty) {}
 }
 
 // Post message definition
@@ -116,4 +120,59 @@ message UpdatePostRequest {
 message DeletePostRequest {
   int64 user_id = 1;
   int64 id = 2;
+}
+
+// Plain-text comment on an existing post.
+message Comment {
+  int64 id = 1;
+  int64 post_id = 2;
+  int64 author_id = 3;
+  string content = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message CreateCommentRequest {
+  int64 post_id = 1;
+  // Authenticated actor supplied by the gateway.
+  int64 author_id = 2;
+  // From 1 to 2000 Unicode code points after trimming surrounding whitespace.
+  string content = 3;
+}
+
+message ListCommentsRequest {
+  int64 post_id = 1;
+  // Number of comments to return, from 1 to 100.
+  int32 limit = 2;
+  // Omit for the first page. Later pages exclude this position.
+  CommentCursor before = 3;
+}
+
+// Position in descending (created_at, comment_id) order within one post.
+message CommentCursor {
+  google.protobuf.Timestamp created_at = 1;
+  int64 comment_id = 2;
+  int64 post_id = 3;
+}
+
+message ListCommentsResponse {
+  repeated Comment comments = 1;
+  // Omitted on the last page.
+  CommentCursor next_cursor = 2;
+}
+
+message UpdateCommentRequest {
+  int64 post_id = 1;
+  int64 comment_id = 2;
+  // Authenticated actor supplied by the gateway.
+  int64 author_id = 3;
+  // From 1 to 2000 Unicode code points after trimming surrounding whitespace.
+  string content = 4;
+}
+
+message DeleteCommentRequest {
+  int64 post_id = 1;
+  int64 comment_id = 2;
+  // Authenticated actor supplied by the gateway.
+  int64 author_id = 3;
 }

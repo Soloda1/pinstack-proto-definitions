@@ -936,6 +936,460 @@ func (x *DeletePostRequest) GetId() int64 {
 	return 0
 }
 
+// Plain-text comment on an existing post.
+type Comment struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	PostId        int64                  `protobuf:"varint,2,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	AuthorId      int64                  `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Comment) Reset() {
+	*x = Comment{}
+	mi := &file_post_post_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Comment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Comment) ProtoMessage() {}
+
+func (x *Comment) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Comment.ProtoReflect.Descriptor instead.
+func (*Comment) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *Comment) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Comment) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+func (x *Comment) GetAuthorId() int64 {
+	if x != nil {
+		return x.AuthorId
+	}
+	return 0
+}
+
+func (x *Comment) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *Comment) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Comment) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+type CreateCommentRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	PostId int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	// Authenticated actor supplied by the gateway.
+	AuthorId int64 `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	// From 1 to 2000 Unicode code points after trimming surrounding whitespace.
+	Content       string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateCommentRequest) Reset() {
+	*x = CreateCommentRequest{}
+	mi := &file_post_post_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateCommentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateCommentRequest) ProtoMessage() {}
+
+func (x *CreateCommentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateCommentRequest.ProtoReflect.Descriptor instead.
+func (*CreateCommentRequest) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *CreateCommentRequest) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+func (x *CreateCommentRequest) GetAuthorId() int64 {
+	if x != nil {
+		return x.AuthorId
+	}
+	return 0
+}
+
+func (x *CreateCommentRequest) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+type ListCommentsRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	PostId int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	// Number of comments to return, from 1 to 100.
+	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	// Omit for the first page. Later pages exclude this position.
+	Before        *CommentCursor `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCommentsRequest) Reset() {
+	*x = ListCommentsRequest{}
+	mi := &file_post_post_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCommentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCommentsRequest) ProtoMessage() {}
+
+func (x *ListCommentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCommentsRequest.ProtoReflect.Descriptor instead.
+func (*ListCommentsRequest) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListCommentsRequest) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+func (x *ListCommentsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListCommentsRequest) GetBefore() *CommentCursor {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+// Position in descending (created_at, comment_id) order within one post.
+type CommentCursor struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	CommentId     int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
+	PostId        int64                  `protobuf:"varint,3,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommentCursor) Reset() {
+	*x = CommentCursor{}
+	mi := &file_post_post_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommentCursor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommentCursor) ProtoMessage() {}
+
+func (x *CommentCursor) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommentCursor.ProtoReflect.Descriptor instead.
+func (*CommentCursor) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *CommentCursor) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *CommentCursor) GetCommentId() int64 {
+	if x != nil {
+		return x.CommentId
+	}
+	return 0
+}
+
+func (x *CommentCursor) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+type ListCommentsResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Comments []*Comment             `protobuf:"bytes,1,rep,name=comments,proto3" json:"comments,omitempty"`
+	// Omitted on the last page.
+	NextCursor    *CommentCursor `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCommentsResponse) Reset() {
+	*x = ListCommentsResponse{}
+	mi := &file_post_post_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCommentsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCommentsResponse) ProtoMessage() {}
+
+func (x *ListCommentsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCommentsResponse.ProtoReflect.Descriptor instead.
+func (*ListCommentsResponse) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListCommentsResponse) GetComments() []*Comment {
+	if x != nil {
+		return x.Comments
+	}
+	return nil
+}
+
+func (x *ListCommentsResponse) GetNextCursor() *CommentCursor {
+	if x != nil {
+		return x.NextCursor
+	}
+	return nil
+}
+
+type UpdateCommentRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	PostId    int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	CommentId int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
+	// Authenticated actor supplied by the gateway.
+	AuthorId int64 `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	// From 1 to 2000 Unicode code points after trimming surrounding whitespace.
+	Content       string `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateCommentRequest) Reset() {
+	*x = UpdateCommentRequest{}
+	mi := &file_post_post_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateCommentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateCommentRequest) ProtoMessage() {}
+
+func (x *UpdateCommentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateCommentRequest.ProtoReflect.Descriptor instead.
+func (*UpdateCommentRequest) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *UpdateCommentRequest) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+func (x *UpdateCommentRequest) GetCommentId() int64 {
+	if x != nil {
+		return x.CommentId
+	}
+	return 0
+}
+
+func (x *UpdateCommentRequest) GetAuthorId() int64 {
+	if x != nil {
+		return x.AuthorId
+	}
+	return 0
+}
+
+func (x *UpdateCommentRequest) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+type DeleteCommentRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	PostId    int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	CommentId int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
+	// Authenticated actor supplied by the gateway.
+	AuthorId      int64 `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCommentRequest) Reset() {
+	*x = DeleteCommentRequest{}
+	mi := &file_post_post_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCommentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCommentRequest) ProtoMessage() {}
+
+func (x *DeleteCommentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCommentRequest.ProtoReflect.Descriptor instead.
+func (*DeleteCommentRequest) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *DeleteCommentRequest) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+func (x *DeleteCommentRequest) GetCommentId() int64 {
+	if x != nil {
+		return x.CommentId
+	}
+	return 0
+}
+
+func (x *DeleteCommentRequest) GetAuthorId() int64 {
+	if x != nil {
+		return x.AuthorId
+	}
+	return 0
+}
+
 var File_post_post_proto protoreflect.FileDescriptor
 
 const file_post_post_proto_rawDesc = "" +
@@ -1017,7 +1471,45 @@ const file_post_post_proto_rawDesc = "" +
 	"\x05media\x18\x06 \x03(\v2\x13.post.v1.MediaInputR\x05media\"<\n" +
 	"\x11DeletePostRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\x03R\x02id2\xa3\x03\n" +
+	"\x02id\x18\x02 \x01(\x03R\x02id\"\xdf\x01\n" +
+	"\aComment\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x17\n" +
+	"\apost_id\x18\x02 \x01(\x03R\x06postId\x12\x1b\n" +
+	"\tauthor_id\x18\x03 \x01(\x03R\bauthorId\x12\x18\n" +
+	"\acontent\x18\x04 \x01(\tR\acontent\x129\n" +
+	"\n" +
+	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"f\n" +
+	"\x14CreateCommentRequest\x12\x17\n" +
+	"\apost_id\x18\x01 \x01(\x03R\x06postId\x12\x1b\n" +
+	"\tauthor_id\x18\x02 \x01(\x03R\bauthorId\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\tR\acontent\"t\n" +
+	"\x13ListCommentsRequest\x12\x17\n" +
+	"\apost_id\x18\x01 \x01(\x03R\x06postId\x12\x14\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12.\n" +
+	"\x06before\x18\x03 \x01(\v2\x16.post.v1.CommentCursorR\x06before\"\x82\x01\n" +
+	"\rCommentCursor\x129\n" +
+	"\n" +
+	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x1d\n" +
+	"\n" +
+	"comment_id\x18\x02 \x01(\x03R\tcommentId\x12\x17\n" +
+	"\apost_id\x18\x03 \x01(\x03R\x06postId\"}\n" +
+	"\x14ListCommentsResponse\x12,\n" +
+	"\bcomments\x18\x01 \x03(\v2\x10.post.v1.CommentR\bcomments\x127\n" +
+	"\vnext_cursor\x18\x02 \x01(\v2\x16.post.v1.CommentCursorR\n" +
+	"nextCursor\"\x85\x01\n" +
+	"\x14UpdateCommentRequest\x12\x17\n" +
+	"\apost_id\x18\x01 \x01(\x03R\x06postId\x12\x1d\n" +
+	"\n" +
+	"comment_id\x18\x02 \x01(\x03R\tcommentId\x12\x1b\n" +
+	"\tauthor_id\x18\x03 \x01(\x03R\bauthorId\x12\x18\n" +
+	"\acontent\x18\x04 \x01(\tR\acontent\"k\n" +
+	"\x14DeleteCommentRequest\x12\x17\n" +
+	"\apost_id\x18\x01 \x01(\x03R\x06postId\x12\x1d\n" +
+	"\n" +
+	"comment_id\x18\x02 \x01(\x03R\tcommentId\x12\x1b\n" +
+	"\tauthor_id\x18\x03 \x01(\x03R\bauthorId2\xc4\x05\n" +
 	"\vPostService\x129\n" +
 	"\n" +
 	"CreatePost\x12\x1a.post.v1.CreatePostRequest\x1a\r.post.v1.Post\"\x00\x123\n" +
@@ -1027,7 +1519,11 @@ const file_post_post_proto_rawDesc = "" +
 	"\n" +
 	"UpdatePost\x12\x1a.post.v1.UpdatePostRequest\x1a\r.post.v1.Post\"\x00\x12B\n" +
 	"\n" +
-	"DeletePost\x12\x1a.post.v1.DeletePostRequest\x1a\x16.google.protobuf.Empty\"\x00B+Z)pinstack-proto-definitions/post/v1;postv1b\x06proto3"
+	"DeletePost\x12\x1a.post.v1.DeletePostRequest\x1a\x16.google.protobuf.Empty\"\x00\x12B\n" +
+	"\rCreateComment\x12\x1d.post.v1.CreateCommentRequest\x1a\x10.post.v1.Comment\"\x00\x12M\n" +
+	"\fListComments\x12\x1c.post.v1.ListCommentsRequest\x1a\x1d.post.v1.ListCommentsResponse\"\x00\x12B\n" +
+	"\rUpdateComment\x12\x1d.post.v1.UpdateCommentRequest\x1a\x10.post.v1.Comment\"\x00\x12H\n" +
+	"\rDeleteComment\x12\x1d.post.v1.DeleteCommentRequest\x1a\x16.google.protobuf.Empty\"\x00B+Z)pinstack-proto-definitions/post/v1;postv1b\x06proto3"
 
 var (
 	file_post_post_proto_rawDescOnce sync.Once
@@ -1041,7 +1537,7 @@ func file_post_post_proto_rawDescGZIP() []byte {
 	return file_post_post_proto_rawDescData
 }
 
-var file_post_post_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_post_post_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_post_post_proto_goTypes = []any{
 	(*Post)(nil),                       // 0: post.v1.Post
 	(*Media)(nil),                      // 1: post.v1.Media
@@ -1057,42 +1553,63 @@ var file_post_post_proto_goTypes = []any{
 	(*PostAuthor)(nil),                 // 11: post.v1.PostAuthor
 	(*UpdatePostRequest)(nil),          // 12: post.v1.UpdatePostRequest
 	(*DeletePostRequest)(nil),          // 13: post.v1.DeletePostRequest
-	(*timestamppb.Timestamp)(nil),      // 14: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),              // 15: google.protobuf.Empty
+	(*Comment)(nil),                    // 14: post.v1.Comment
+	(*CreateCommentRequest)(nil),       // 15: post.v1.CreateCommentRequest
+	(*ListCommentsRequest)(nil),        // 16: post.v1.ListCommentsRequest
+	(*CommentCursor)(nil),              // 17: post.v1.CommentCursor
+	(*ListCommentsResponse)(nil),       // 18: post.v1.ListCommentsResponse
+	(*UpdateCommentRequest)(nil),       // 19: post.v1.UpdateCommentRequest
+	(*DeleteCommentRequest)(nil),       // 20: post.v1.DeleteCommentRequest
+	(*timestamppb.Timestamp)(nil),      // 21: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),              // 22: google.protobuf.Empty
 }
 var file_post_post_proto_depIdxs = []int32{
 	1,  // 0: post.v1.Post.media:type_name -> post.v1.Media
-	14, // 1: post.v1.Post.created_at:type_name -> google.protobuf.Timestamp
-	14, // 2: post.v1.Post.updated_at:type_name -> google.protobuf.Timestamp
-	14, // 3: post.v1.Media.created_at:type_name -> google.protobuf.Timestamp
+	21, // 1: post.v1.Post.created_at:type_name -> google.protobuf.Timestamp
+	21, // 2: post.v1.Post.updated_at:type_name -> google.protobuf.Timestamp
+	21, // 3: post.v1.Media.created_at:type_name -> google.protobuf.Timestamp
 	3,  // 4: post.v1.CreatePostRequest.media:type_name -> post.v1.MediaInput
-	14, // 5: post.v1.ListPostsRequest.created_after:type_name -> google.protobuf.Timestamp
-	14, // 6: post.v1.ListPostsRequest.created_before:type_name -> google.protobuf.Timestamp
+	21, // 5: post.v1.ListPostsRequest.created_after:type_name -> google.protobuf.Timestamp
+	21, // 6: post.v1.ListPostsRequest.created_before:type_name -> google.protobuf.Timestamp
 	0,  // 7: post.v1.ListPostsResponse.posts:type_name -> post.v1.Post
 	8,  // 8: post.v1.ListPostsByAuthorsRequest.before:type_name -> post.v1.PostCursor
-	14, // 9: post.v1.PostCursor.created_at:type_name -> google.protobuf.Timestamp
+	21, // 9: post.v1.PostCursor.created_at:type_name -> google.protobuf.Timestamp
 	10, // 10: post.v1.ListPostsByAuthorsResponse.posts:type_name -> post.v1.FeedPost
 	8,  // 11: post.v1.ListPostsByAuthorsResponse.next_cursor:type_name -> post.v1.PostCursor
 	0,  // 12: post.v1.FeedPost.post:type_name -> post.v1.Post
 	11, // 13: post.v1.FeedPost.author:type_name -> post.v1.PostAuthor
 	3,  // 14: post.v1.UpdatePostRequest.media:type_name -> post.v1.MediaInput
-	2,  // 15: post.v1.PostService.CreatePost:input_type -> post.v1.CreatePostRequest
-	4,  // 16: post.v1.PostService.GetPost:input_type -> post.v1.GetPostRequest
-	5,  // 17: post.v1.PostService.ListPosts:input_type -> post.v1.ListPostsRequest
-	7,  // 18: post.v1.PostService.ListPostsByAuthors:input_type -> post.v1.ListPostsByAuthorsRequest
-	12, // 19: post.v1.PostService.UpdatePost:input_type -> post.v1.UpdatePostRequest
-	13, // 20: post.v1.PostService.DeletePost:input_type -> post.v1.DeletePostRequest
-	0,  // 21: post.v1.PostService.CreatePost:output_type -> post.v1.Post
-	0,  // 22: post.v1.PostService.GetPost:output_type -> post.v1.Post
-	6,  // 23: post.v1.PostService.ListPosts:output_type -> post.v1.ListPostsResponse
-	9,  // 24: post.v1.PostService.ListPostsByAuthors:output_type -> post.v1.ListPostsByAuthorsResponse
-	0,  // 25: post.v1.PostService.UpdatePost:output_type -> post.v1.Post
-	15, // 26: post.v1.PostService.DeletePost:output_type -> google.protobuf.Empty
-	21, // [21:27] is the sub-list for method output_type
-	15, // [15:21] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	21, // 15: post.v1.Comment.created_at:type_name -> google.protobuf.Timestamp
+	21, // 16: post.v1.Comment.updated_at:type_name -> google.protobuf.Timestamp
+	17, // 17: post.v1.ListCommentsRequest.before:type_name -> post.v1.CommentCursor
+	21, // 18: post.v1.CommentCursor.created_at:type_name -> google.protobuf.Timestamp
+	14, // 19: post.v1.ListCommentsResponse.comments:type_name -> post.v1.Comment
+	17, // 20: post.v1.ListCommentsResponse.next_cursor:type_name -> post.v1.CommentCursor
+	2,  // 21: post.v1.PostService.CreatePost:input_type -> post.v1.CreatePostRequest
+	4,  // 22: post.v1.PostService.GetPost:input_type -> post.v1.GetPostRequest
+	5,  // 23: post.v1.PostService.ListPosts:input_type -> post.v1.ListPostsRequest
+	7,  // 24: post.v1.PostService.ListPostsByAuthors:input_type -> post.v1.ListPostsByAuthorsRequest
+	12, // 25: post.v1.PostService.UpdatePost:input_type -> post.v1.UpdatePostRequest
+	13, // 26: post.v1.PostService.DeletePost:input_type -> post.v1.DeletePostRequest
+	15, // 27: post.v1.PostService.CreateComment:input_type -> post.v1.CreateCommentRequest
+	16, // 28: post.v1.PostService.ListComments:input_type -> post.v1.ListCommentsRequest
+	19, // 29: post.v1.PostService.UpdateComment:input_type -> post.v1.UpdateCommentRequest
+	20, // 30: post.v1.PostService.DeleteComment:input_type -> post.v1.DeleteCommentRequest
+	0,  // 31: post.v1.PostService.CreatePost:output_type -> post.v1.Post
+	0,  // 32: post.v1.PostService.GetPost:output_type -> post.v1.Post
+	6,  // 33: post.v1.PostService.ListPosts:output_type -> post.v1.ListPostsResponse
+	9,  // 34: post.v1.PostService.ListPostsByAuthors:output_type -> post.v1.ListPostsByAuthorsResponse
+	0,  // 35: post.v1.PostService.UpdatePost:output_type -> post.v1.Post
+	22, // 36: post.v1.PostService.DeletePost:output_type -> google.protobuf.Empty
+	14, // 37: post.v1.PostService.CreateComment:output_type -> post.v1.Comment
+	18, // 38: post.v1.PostService.ListComments:output_type -> post.v1.ListCommentsResponse
+	14, // 39: post.v1.PostService.UpdateComment:output_type -> post.v1.Comment
+	22, // 40: post.v1.PostService.DeleteComment:output_type -> google.protobuf.Empty
+	31, // [31:41] is the sub-list for method output_type
+	21, // [21:31] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_post_post_proto_init() }
@@ -1107,7 +1624,7 @@ func file_post_post_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_post_post_proto_rawDesc), len(file_post_post_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
