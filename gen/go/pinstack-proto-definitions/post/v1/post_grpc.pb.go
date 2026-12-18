@@ -20,11 +20,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PostService_CreatePost_FullMethodName = "/post.v1.PostService/CreatePost"
-	PostService_GetPost_FullMethodName    = "/post.v1.PostService/GetPost"
-	PostService_ListPosts_FullMethodName  = "/post.v1.PostService/ListPosts"
-	PostService_UpdatePost_FullMethodName = "/post.v1.PostService/UpdatePost"
-	PostService_DeletePost_FullMethodName = "/post.v1.PostService/DeletePost"
+	PostService_CreatePost_FullMethodName         = "/post.v1.PostService/CreatePost"
+	PostService_GetPost_FullMethodName            = "/post.v1.PostService/GetPost"
+	PostService_ListPosts_FullMethodName          = "/post.v1.PostService/ListPosts"
+	PostService_ListPostsByAuthors_FullMethodName = "/post.v1.PostService/ListPostsByAuthors"
+	PostService_UpdatePost_FullMethodName         = "/post.v1.PostService/UpdatePost"
+	PostService_DeletePost_FullMethodName         = "/post.v1.PostService/DeletePost"
 )
 
 // PostServiceClient is the client API for PostService service.
@@ -36,6 +37,7 @@ type PostServiceClient interface {
 	CreatePost(ctx context.Context, in *CreatePostRequest, opts ...grpc.CallOption) (*Post, error)
 	GetPost(ctx context.Context, in *GetPostRequest, opts ...grpc.CallOption) (*Post, error)
 	ListPosts(ctx context.Context, in *ListPostsRequest, opts ...grpc.CallOption) (*ListPostsResponse, error)
+	ListPostsByAuthors(ctx context.Context, in *ListPostsByAuthorsRequest, opts ...grpc.CallOption) (*ListPostsByAuthorsResponse, error)
 	UpdatePost(ctx context.Context, in *UpdatePostRequest, opts ...grpc.CallOption) (*Post, error)
 	DeletePost(ctx context.Context, in *DeletePostRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
@@ -78,6 +80,16 @@ func (c *postServiceClient) ListPosts(ctx context.Context, in *ListPostsRequest,
 	return out, nil
 }
 
+func (c *postServiceClient) ListPostsByAuthors(ctx context.Context, in *ListPostsByAuthorsRequest, opts ...grpc.CallOption) (*ListPostsByAuthorsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPostsByAuthorsResponse)
+	err := c.cc.Invoke(ctx, PostService_ListPostsByAuthors_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *postServiceClient) UpdatePost(ctx context.Context, in *UpdatePostRequest, opts ...grpc.CallOption) (*Post, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Post)
@@ -107,6 +119,7 @@ type PostServiceServer interface {
 	CreatePost(context.Context, *CreatePostRequest) (*Post, error)
 	GetPost(context.Context, *GetPostRequest) (*Post, error)
 	ListPosts(context.Context, *ListPostsRequest) (*ListPostsResponse, error)
+	ListPostsByAuthors(context.Context, *ListPostsByAuthorsRequest) (*ListPostsByAuthorsResponse, error)
 	UpdatePost(context.Context, *UpdatePostRequest) (*Post, error)
 	DeletePost(context.Context, *DeletePostRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedPostServiceServer()
@@ -127,6 +140,9 @@ func (UnimplementedPostServiceServer) GetPost(context.Context, *GetPostRequest) 
 }
 func (UnimplementedPostServiceServer) ListPosts(context.Context, *ListPostsRequest) (*ListPostsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListPosts not implemented")
+}
+func (UnimplementedPostServiceServer) ListPostsByAuthors(context.Context, *ListPostsByAuthorsRequest) (*ListPostsByAuthorsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListPostsByAuthors not implemented")
 }
 func (UnimplementedPostServiceServer) UpdatePost(context.Context, *UpdatePostRequest) (*Post, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdatePost not implemented")
@@ -209,6 +225,24 @@ func _PostService_ListPosts_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PostService_ListPostsByAuthors_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPostsByAuthorsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PostServiceServer).ListPostsByAuthors(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PostService_ListPostsByAuthors_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PostServiceServer).ListPostsByAuthors(ctx, req.(*ListPostsByAuthorsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PostService_UpdatePost_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdatePostRequest)
 	if err := dec(in); err != nil {
@@ -263,6 +297,10 @@ var PostService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPosts",
 			Handler:    _PostService_ListPosts_Handler,
+		},
+		{
+			MethodName: "ListPostsByAuthors",
+			Handler:    _PostService_ListPostsByAuthors_Handler,
 		},
 		{
 			MethodName: "UpdatePost",

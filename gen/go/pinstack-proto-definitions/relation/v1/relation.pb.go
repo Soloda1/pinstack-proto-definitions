@@ -481,6 +481,121 @@ func (x *GetFolloweesResponse) GetTotal() int64 {
 	return 0
 }
 
+type ListFolloweeIDsRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	FollowerId int64                  `protobuf:"varint,1,opt,name=follower_id,json=followerId,proto3" json:"follower_id,omitempty"`
+	// Use 0 for the first page. Subsequent pages only include IDs greater than this value.
+	AfterFolloweeId int64 `protobuf:"varint,2,opt,name=after_followee_id,json=afterFolloweeId,proto3" json:"after_followee_id,omitempty"`
+	// Number of IDs to return, from 1 to 100.
+	Limit         int32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFolloweeIDsRequest) Reset() {
+	*x = ListFolloweeIDsRequest{}
+	mi := &file_relation_relation_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFolloweeIDsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFolloweeIDsRequest) ProtoMessage() {}
+
+func (x *ListFolloweeIDsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_relation_relation_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFolloweeIDsRequest.ProtoReflect.Descriptor instead.
+func (*ListFolloweeIDsRequest) Descriptor() ([]byte, []int) {
+	return file_relation_relation_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ListFolloweeIDsRequest) GetFollowerId() int64 {
+	if x != nil {
+		return x.FollowerId
+	}
+	return 0
+}
+
+func (x *ListFolloweeIDsRequest) GetAfterFolloweeId() int64 {
+	if x != nil {
+		return x.AfterFolloweeId
+	}
+	return 0
+}
+
+func (x *ListFolloweeIDsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListFolloweeIDsResponse struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	FolloweeIds []int64                `protobuf:"varint,1,rep,packed,name=followee_ids,json=followeeIds,proto3" json:"followee_ids,omitempty"`
+	// Continue after this ID. Zero means there are no more pages.
+	NextAfterFolloweeId int64 `protobuf:"varint,2,opt,name=next_after_followee_id,json=nextAfterFolloweeId,proto3" json:"next_after_followee_id,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *ListFolloweeIDsResponse) Reset() {
+	*x = ListFolloweeIDsResponse{}
+	mi := &file_relation_relation_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFolloweeIDsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFolloweeIDsResponse) ProtoMessage() {}
+
+func (x *ListFolloweeIDsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_relation_relation_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFolloweeIDsResponse.ProtoReflect.Descriptor instead.
+func (*ListFolloweeIDsResponse) Descriptor() ([]byte, []int) {
+	return file_relation_relation_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ListFolloweeIDsResponse) GetFolloweeIds() []int64 {
+	if x != nil {
+		return x.FolloweeIds
+	}
+	return nil
+}
+
+func (x *ListFolloweeIDsResponse) GetNextAfterFolloweeId() int64 {
+	if x != nil {
+		return x.NextAfterFolloweeId
+	}
+	return 0
+}
+
 var File_relation_relation_proto protoreflect.FileDescriptor
 
 const file_relation_relation_proto_rawDesc = "" +
@@ -520,12 +635,21 @@ const file_relation_relation_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\"]\n" +
 	"\x14GetFolloweesResponse\x12/\n" +
 	"\tfollowees\x18\x01 \x03(\v2\x11.relation.v1.UserR\tfollowees\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total2\xc7\x02\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"{\n" +
+	"\x16ListFolloweeIDsRequest\x12\x1f\n" +
+	"\vfollower_id\x18\x01 \x01(\x03R\n" +
+	"followerId\x12*\n" +
+	"\x11after_followee_id\x18\x02 \x01(\x03R\x0fafterFolloweeId\x12\x14\n" +
+	"\x05limit\x18\x03 \x01(\x05R\x05limit\"q\n" +
+	"\x17ListFolloweeIDsResponse\x12!\n" +
+	"\ffollowee_ids\x18\x01 \x03(\x03R\vfolloweeIds\x123\n" +
+	"\x16next_after_followee_id\x18\x02 \x01(\x03R\x13nextAfterFolloweeId2\xa5\x03\n" +
 	"\x0fRelationService\x12A\n" +
 	"\x06Follow\x12\x1a.relation.v1.FollowRequest\x1a\x1b.relation.v1.FollowResponse\x12G\n" +
 	"\bUnfollow\x12\x1c.relation.v1.UnfollowRequest\x1a\x1d.relation.v1.UnfollowResponse\x12S\n" +
 	"\fGetFollowers\x12 .relation.v1.GetFollowersRequest\x1a!.relation.v1.GetFollowersResponse\x12S\n" +
-	"\fGetFollowees\x12 .relation.v1.GetFolloweesRequest\x1a!.relation.v1.GetFolloweesResponseB3Z1pinstack-proto-definitions/relation/v1;relationv1b\x06proto3"
+	"\fGetFollowees\x12 .relation.v1.GetFolloweesRequest\x1a!.relation.v1.GetFolloweesResponse\x12\\\n" +
+	"\x0fListFolloweeIDs\x12#.relation.v1.ListFolloweeIDsRequest\x1a$.relation.v1.ListFolloweeIDsResponseB3Z1pinstack-proto-definitions/relation/v1;relationv1b\x06proto3"
 
 var (
 	file_relation_relation_proto_rawDescOnce sync.Once
@@ -539,34 +663,38 @@ func file_relation_relation_proto_rawDescGZIP() []byte {
 	return file_relation_relation_proto_rawDescData
 }
 
-var file_relation_relation_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_relation_relation_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_relation_relation_proto_goTypes = []any{
-	(*FollowRequest)(nil),        // 0: relation.v1.FollowRequest
-	(*FollowResponse)(nil),       // 1: relation.v1.FollowResponse
-	(*UnfollowRequest)(nil),      // 2: relation.v1.UnfollowRequest
-	(*UnfollowResponse)(nil),     // 3: relation.v1.UnfollowResponse
-	(*User)(nil),                 // 4: relation.v1.User
-	(*GetFollowersRequest)(nil),  // 5: relation.v1.GetFollowersRequest
-	(*GetFollowersResponse)(nil), // 6: relation.v1.GetFollowersResponse
-	(*GetFolloweesRequest)(nil),  // 7: relation.v1.GetFolloweesRequest
-	(*GetFolloweesResponse)(nil), // 8: relation.v1.GetFolloweesResponse
+	(*FollowRequest)(nil),           // 0: relation.v1.FollowRequest
+	(*FollowResponse)(nil),          // 1: relation.v1.FollowResponse
+	(*UnfollowRequest)(nil),         // 2: relation.v1.UnfollowRequest
+	(*UnfollowResponse)(nil),        // 3: relation.v1.UnfollowResponse
+	(*User)(nil),                    // 4: relation.v1.User
+	(*GetFollowersRequest)(nil),     // 5: relation.v1.GetFollowersRequest
+	(*GetFollowersResponse)(nil),    // 6: relation.v1.GetFollowersResponse
+	(*GetFolloweesRequest)(nil),     // 7: relation.v1.GetFolloweesRequest
+	(*GetFolloweesResponse)(nil),    // 8: relation.v1.GetFolloweesResponse
+	(*ListFolloweeIDsRequest)(nil),  // 9: relation.v1.ListFolloweeIDsRequest
+	(*ListFolloweeIDsResponse)(nil), // 10: relation.v1.ListFolloweeIDsResponse
 }
 var file_relation_relation_proto_depIdxs = []int32{
-	4, // 0: relation.v1.GetFollowersResponse.followers:type_name -> relation.v1.User
-	4, // 1: relation.v1.GetFolloweesResponse.followees:type_name -> relation.v1.User
-	0, // 2: relation.v1.RelationService.Follow:input_type -> relation.v1.FollowRequest
-	2, // 3: relation.v1.RelationService.Unfollow:input_type -> relation.v1.UnfollowRequest
-	5, // 4: relation.v1.RelationService.GetFollowers:input_type -> relation.v1.GetFollowersRequest
-	7, // 5: relation.v1.RelationService.GetFollowees:input_type -> relation.v1.GetFolloweesRequest
-	1, // 6: relation.v1.RelationService.Follow:output_type -> relation.v1.FollowResponse
-	3, // 7: relation.v1.RelationService.Unfollow:output_type -> relation.v1.UnfollowResponse
-	6, // 8: relation.v1.RelationService.GetFollowers:output_type -> relation.v1.GetFollowersResponse
-	8, // 9: relation.v1.RelationService.GetFollowees:output_type -> relation.v1.GetFolloweesResponse
-	6, // [6:10] is the sub-list for method output_type
-	2, // [2:6] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	4,  // 0: relation.v1.GetFollowersResponse.followers:type_name -> relation.v1.User
+	4,  // 1: relation.v1.GetFolloweesResponse.followees:type_name -> relation.v1.User
+	0,  // 2: relation.v1.RelationService.Follow:input_type -> relation.v1.FollowRequest
+	2,  // 3: relation.v1.RelationService.Unfollow:input_type -> relation.v1.UnfollowRequest
+	5,  // 4: relation.v1.RelationService.GetFollowers:input_type -> relation.v1.GetFollowersRequest
+	7,  // 5: relation.v1.RelationService.GetFollowees:input_type -> relation.v1.GetFolloweesRequest
+	9,  // 6: relation.v1.RelationService.ListFolloweeIDs:input_type -> relation.v1.ListFolloweeIDsRequest
+	1,  // 7: relation.v1.RelationService.Follow:output_type -> relation.v1.FollowResponse
+	3,  // 8: relation.v1.RelationService.Unfollow:output_type -> relation.v1.UnfollowResponse
+	6,  // 9: relation.v1.RelationService.GetFollowers:output_type -> relation.v1.GetFollowersResponse
+	8,  // 10: relation.v1.RelationService.GetFollowees:output_type -> relation.v1.GetFolloweesResponse
+	10, // 11: relation.v1.RelationService.ListFolloweeIDs:output_type -> relation.v1.ListFolloweeIDsResponse
+	7,  // [7:12] is the sub-list for method output_type
+	2,  // [2:7] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_relation_relation_proto_init() }
@@ -581,7 +709,7 @@ func file_relation_relation_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_relation_relation_proto_rawDesc), len(file_relation_relation_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

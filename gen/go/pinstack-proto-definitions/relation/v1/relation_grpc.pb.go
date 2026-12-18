@@ -19,10 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	RelationService_Follow_FullMethodName       = "/relation.v1.RelationService/Follow"
-	RelationService_Unfollow_FullMethodName     = "/relation.v1.RelationService/Unfollow"
-	RelationService_GetFollowers_FullMethodName = "/relation.v1.RelationService/GetFollowers"
-	RelationService_GetFollowees_FullMethodName = "/relation.v1.RelationService/GetFollowees"
+	RelationService_Follow_FullMethodName          = "/relation.v1.RelationService/Follow"
+	RelationService_Unfollow_FullMethodName        = "/relation.v1.RelationService/Unfollow"
+	RelationService_GetFollowers_FullMethodName    = "/relation.v1.RelationService/GetFollowers"
+	RelationService_GetFollowees_FullMethodName    = "/relation.v1.RelationService/GetFollowees"
+	RelationService_ListFolloweeIDs_FullMethodName = "/relation.v1.RelationService/ListFolloweeIDs"
 )
 
 // RelationServiceClient is the client API for RelationService service.
@@ -33,6 +34,7 @@ type RelationServiceClient interface {
 	Unfollow(ctx context.Context, in *UnfollowRequest, opts ...grpc.CallOption) (*UnfollowResponse, error)
 	GetFollowers(ctx context.Context, in *GetFollowersRequest, opts ...grpc.CallOption) (*GetFollowersResponse, error)
 	GetFollowees(ctx context.Context, in *GetFolloweesRequest, opts ...grpc.CallOption) (*GetFolloweesResponse, error)
+	ListFolloweeIDs(ctx context.Context, in *ListFolloweeIDsRequest, opts ...grpc.CallOption) (*ListFolloweeIDsResponse, error)
 }
 
 type relationServiceClient struct {
@@ -83,6 +85,16 @@ func (c *relationServiceClient) GetFollowees(ctx context.Context, in *GetFollowe
 	return out, nil
 }
 
+func (c *relationServiceClient) ListFolloweeIDs(ctx context.Context, in *ListFolloweeIDsRequest, opts ...grpc.CallOption) (*ListFolloweeIDsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListFolloweeIDsResponse)
+	err := c.cc.Invoke(ctx, RelationService_ListFolloweeIDs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RelationServiceServer is the server API for RelationService service.
 // All implementations must embed UnimplementedRelationServiceServer
 // for forward compatibility.
@@ -91,6 +103,7 @@ type RelationServiceServer interface {
 	Unfollow(context.Context, *UnfollowRequest) (*UnfollowResponse, error)
 	GetFollowers(context.Context, *GetFollowersRequest) (*GetFollowersResponse, error)
 	GetFollowees(context.Context, *GetFolloweesRequest) (*GetFolloweesResponse, error)
+	ListFolloweeIDs(context.Context, *ListFolloweeIDsRequest) (*ListFolloweeIDsResponse, error)
 	mustEmbedUnimplementedRelationServiceServer()
 }
 
@@ -112,6 +125,9 @@ func (UnimplementedRelationServiceServer) GetFollowers(context.Context, *GetFoll
 }
 func (UnimplementedRelationServiceServer) GetFollowees(context.Context, *GetFolloweesRequest) (*GetFolloweesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetFollowees not implemented")
+}
+func (UnimplementedRelationServiceServer) ListFolloweeIDs(context.Context, *ListFolloweeIDsRequest) (*ListFolloweeIDsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListFolloweeIDs not implemented")
 }
 func (UnimplementedRelationServiceServer) mustEmbedUnimplementedRelationServiceServer() {}
 func (UnimplementedRelationServiceServer) testEmbeddedByValue()                         {}
@@ -206,6 +222,24 @@ func _RelationService_GetFollowees_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RelationService_ListFolloweeIDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFolloweeIDsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RelationServiceServer).ListFolloweeIDs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RelationService_ListFolloweeIDs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RelationServiceServer).ListFolloweeIDs(ctx, req.(*ListFolloweeIDsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RelationService_ServiceDesc is the grpc.ServiceDesc for RelationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -228,6 +262,10 @@ var RelationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetFollowees",
 			Handler:    _RelationService_GetFollowees_Handler,
+		},
+		{
+			MethodName: "ListFolloweeIDs",
+			Handler:    _RelationService_ListFolloweeIDs_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

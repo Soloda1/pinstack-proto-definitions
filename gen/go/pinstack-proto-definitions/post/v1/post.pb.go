@@ -518,6 +518,288 @@ func (x *ListPostsResponse) GetTotal() int64 {
 	return 0
 }
 
+type ListPostsByAuthorsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// An empty list selects no posts.
+	AuthorIds []int64 `protobuf:"varint,1,rep,packed,name=author_ids,json=authorIds,proto3" json:"author_ids,omitempty"`
+	// Number of posts to return, from 1 to 100.
+	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	// Omit for the first page. Later pages exclude this position.
+	Before        *PostCursor `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPostsByAuthorsRequest) Reset() {
+	*x = ListPostsByAuthorsRequest{}
+	mi := &file_post_post_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPostsByAuthorsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPostsByAuthorsRequest) ProtoMessage() {}
+
+func (x *ListPostsByAuthorsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPostsByAuthorsRequest.ProtoReflect.Descriptor instead.
+func (*ListPostsByAuthorsRequest) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListPostsByAuthorsRequest) GetAuthorIds() []int64 {
+	if x != nil {
+		return x.AuthorIds
+	}
+	return nil
+}
+
+func (x *ListPostsByAuthorsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *ListPostsByAuthorsRequest) GetBefore() *PostCursor {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+// Position in descending (created_at, post_id) order.
+type PostCursor struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	PostId        int64                  `protobuf:"varint,2,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PostCursor) Reset() {
+	*x = PostCursor{}
+	mi := &file_post_post_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostCursor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostCursor) ProtoMessage() {}
+
+func (x *PostCursor) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostCursor.ProtoReflect.Descriptor instead.
+func (*PostCursor) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *PostCursor) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *PostCursor) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+type ListPostsByAuthorsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Posts []*FeedPost            `protobuf:"bytes,1,rep,name=posts,proto3" json:"posts,omitempty"`
+	// Omitted on the last page.
+	NextCursor    *PostCursor `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPostsByAuthorsResponse) Reset() {
+	*x = ListPostsByAuthorsResponse{}
+	mi := &file_post_post_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPostsByAuthorsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPostsByAuthorsResponse) ProtoMessage() {}
+
+func (x *ListPostsByAuthorsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPostsByAuthorsResponse.ProtoReflect.Descriptor instead.
+func (*ListPostsByAuthorsResponse) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ListPostsByAuthorsResponse) GetPosts() []*FeedPost {
+	if x != nil {
+		return x.Posts
+	}
+	return nil
+}
+
+func (x *ListPostsByAuthorsResponse) GetNextCursor() *PostCursor {
+	if x != nil {
+		return x.NextCursor
+	}
+	return nil
+}
+
+type FeedPost struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Post  *Post                  `protobuf:"bytes,1,opt,name=post,proto3" json:"post,omitempty"`
+	// Omitted when the author's profile does not exist.
+	Author        *PostAuthor `protobuf:"bytes,2,opt,name=author,proto3" json:"author,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FeedPost) Reset() {
+	*x = FeedPost{}
+	mi := &file_post_post_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FeedPost) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FeedPost) ProtoMessage() {}
+
+func (x *FeedPost) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FeedPost.ProtoReflect.Descriptor instead.
+func (*FeedPost) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *FeedPost) GetPost() *Post {
+	if x != nil {
+		return x.Post
+	}
+	return nil
+}
+
+func (x *FeedPost) GetAuthor() *PostAuthor {
+	if x != nil {
+		return x.Author
+	}
+	return nil
+}
+
+type PostAuthor struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	FullName      *string                `protobuf:"bytes,2,opt,name=full_name,json=fullName,proto3,oneof" json:"full_name,omitempty"`
+	AvatarUrl     *string                `protobuf:"bytes,3,opt,name=avatar_url,json=avatarUrl,proto3,oneof" json:"avatar_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PostAuthor) Reset() {
+	*x = PostAuthor{}
+	mi := &file_post_post_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostAuthor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostAuthor) ProtoMessage() {}
+
+func (x *PostAuthor) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostAuthor.ProtoReflect.Descriptor instead.
+func (*PostAuthor) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *PostAuthor) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *PostAuthor) GetFullName() string {
+	if x != nil && x.FullName != nil {
+		return *x.FullName
+	}
+	return ""
+}
+
+func (x *PostAuthor) GetAvatarUrl() string {
+	if x != nil && x.AvatarUrl != nil {
+		return *x.AvatarUrl
+	}
+	return ""
+}
+
 type UpdatePostRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -532,7 +814,7 @@ type UpdatePostRequest struct {
 
 func (x *UpdatePostRequest) Reset() {
 	*x = UpdatePostRequest{}
-	mi := &file_post_post_proto_msgTypes[7]
+	mi := &file_post_post_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -544,7 +826,7 @@ func (x *UpdatePostRequest) String() string {
 func (*UpdatePostRequest) ProtoMessage() {}
 
 func (x *UpdatePostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_post_post_proto_msgTypes[7]
+	mi := &file_post_post_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -557,7 +839,7 @@ func (x *UpdatePostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePostRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePostRequest) Descriptor() ([]byte, []int) {
-	return file_post_post_proto_rawDescGZIP(), []int{7}
+	return file_post_post_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdatePostRequest) GetId() int64 {
@@ -612,7 +894,7 @@ type DeletePostRequest struct {
 
 func (x *DeletePostRequest) Reset() {
 	*x = DeletePostRequest{}
-	mi := &file_post_post_proto_msgTypes[8]
+	mi := &file_post_post_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -624,7 +906,7 @@ func (x *DeletePostRequest) String() string {
 func (*DeletePostRequest) ProtoMessage() {}
 
 func (x *DeletePostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_post_post_proto_msgTypes[8]
+	mi := &file_post_post_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -637,7 +919,7 @@ func (x *DeletePostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePostRequest.ProtoReflect.Descriptor instead.
 func (*DeletePostRequest) Descriptor() ([]byte, []int) {
-	return file_post_post_proto_rawDescGZIP(), []int{8}
+	return file_post_post_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *DeletePostRequest) GetUserId() int64 {
@@ -699,7 +981,33 @@ const file_post_post_proto_rawDesc = "" +
 	"\x05limit\x18\x06 \x01(\x05R\x05limit\"N\n" +
 	"\x11ListPostsResponse\x12#\n" +
 	"\x05posts\x18\x01 \x03(\v2\r.post.v1.PostR\x05posts\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\xab\x01\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"}\n" +
+	"\x19ListPostsByAuthorsRequest\x12\x1d\n" +
+	"\n" +
+	"author_ids\x18\x01 \x03(\x03R\tauthorIds\x12\x14\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12+\n" +
+	"\x06before\x18\x03 \x01(\v2\x13.post.v1.PostCursorR\x06before\"`\n" +
+	"\n" +
+	"PostCursor\x129\n" +
+	"\n" +
+	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x17\n" +
+	"\apost_id\x18\x02 \x01(\x03R\x06postId\"{\n" +
+	"\x1aListPostsByAuthorsResponse\x12'\n" +
+	"\x05posts\x18\x01 \x03(\v2\x11.post.v1.FeedPostR\x05posts\x124\n" +
+	"\vnext_cursor\x18\x02 \x01(\v2\x13.post.v1.PostCursorR\n" +
+	"nextCursor\"Z\n" +
+	"\bFeedPost\x12!\n" +
+	"\x04post\x18\x01 \x01(\v2\r.post.v1.PostR\x04post\x12+\n" +
+	"\x06author\x18\x02 \x01(\v2\x13.post.v1.PostAuthorR\x06author\"\x8b\x01\n" +
+	"\n" +
+	"PostAuthor\x12\x1a\n" +
+	"\busername\x18\x01 \x01(\tR\busername\x12 \n" +
+	"\tfull_name\x18\x02 \x01(\tH\x00R\bfullName\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"avatar_url\x18\x03 \x01(\tH\x01R\tavatarUrl\x88\x01\x01B\f\n" +
+	"\n" +
+	"_full_nameB\r\n" +
+	"\v_avatar_url\"\xab\x01\n" +
 	"\x11UpdatePostRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\x03R\x06userId\x12\x14\n" +
@@ -709,12 +1017,13 @@ const file_post_post_proto_rawDesc = "" +
 	"\x05media\x18\x06 \x03(\v2\x13.post.v1.MediaInputR\x05media\"<\n" +
 	"\x11DeletePostRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\x03R\x02id2\xc2\x02\n" +
+	"\x02id\x18\x02 \x01(\x03R\x02id2\xa3\x03\n" +
 	"\vPostService\x129\n" +
 	"\n" +
 	"CreatePost\x12\x1a.post.v1.CreatePostRequest\x1a\r.post.v1.Post\"\x00\x123\n" +
 	"\aGetPost\x12\x17.post.v1.GetPostRequest\x1a\r.post.v1.Post\"\x00\x12D\n" +
-	"\tListPosts\x12\x19.post.v1.ListPostsRequest\x1a\x1a.post.v1.ListPostsResponse\"\x00\x129\n" +
+	"\tListPosts\x12\x19.post.v1.ListPostsRequest\x1a\x1a.post.v1.ListPostsResponse\"\x00\x12_\n" +
+	"\x12ListPostsByAuthors\x12\".post.v1.ListPostsByAuthorsRequest\x1a#.post.v1.ListPostsByAuthorsResponse\"\x00\x129\n" +
 	"\n" +
 	"UpdatePost\x12\x1a.post.v1.UpdatePostRequest\x1a\r.post.v1.Post\"\x00\x12B\n" +
 	"\n" +
@@ -732,45 +1041,58 @@ func file_post_post_proto_rawDescGZIP() []byte {
 	return file_post_post_proto_rawDescData
 }
 
-var file_post_post_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_post_post_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_post_post_proto_goTypes = []any{
-	(*Post)(nil),                  // 0: post.v1.Post
-	(*Media)(nil),                 // 1: post.v1.Media
-	(*CreatePostRequest)(nil),     // 2: post.v1.CreatePostRequest
-	(*MediaInput)(nil),            // 3: post.v1.MediaInput
-	(*GetPostRequest)(nil),        // 4: post.v1.GetPostRequest
-	(*ListPostsRequest)(nil),      // 5: post.v1.ListPostsRequest
-	(*ListPostsResponse)(nil),     // 6: post.v1.ListPostsResponse
-	(*UpdatePostRequest)(nil),     // 7: post.v1.UpdatePostRequest
-	(*DeletePostRequest)(nil),     // 8: post.v1.DeletePostRequest
-	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),         // 10: google.protobuf.Empty
+	(*Post)(nil),                       // 0: post.v1.Post
+	(*Media)(nil),                      // 1: post.v1.Media
+	(*CreatePostRequest)(nil),          // 2: post.v1.CreatePostRequest
+	(*MediaInput)(nil),                 // 3: post.v1.MediaInput
+	(*GetPostRequest)(nil),             // 4: post.v1.GetPostRequest
+	(*ListPostsRequest)(nil),           // 5: post.v1.ListPostsRequest
+	(*ListPostsResponse)(nil),          // 6: post.v1.ListPostsResponse
+	(*ListPostsByAuthorsRequest)(nil),  // 7: post.v1.ListPostsByAuthorsRequest
+	(*PostCursor)(nil),                 // 8: post.v1.PostCursor
+	(*ListPostsByAuthorsResponse)(nil), // 9: post.v1.ListPostsByAuthorsResponse
+	(*FeedPost)(nil),                   // 10: post.v1.FeedPost
+	(*PostAuthor)(nil),                 // 11: post.v1.PostAuthor
+	(*UpdatePostRequest)(nil),          // 12: post.v1.UpdatePostRequest
+	(*DeletePostRequest)(nil),          // 13: post.v1.DeletePostRequest
+	(*timestamppb.Timestamp)(nil),      // 14: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),              // 15: google.protobuf.Empty
 }
 var file_post_post_proto_depIdxs = []int32{
 	1,  // 0: post.v1.Post.media:type_name -> post.v1.Media
-	9,  // 1: post.v1.Post.created_at:type_name -> google.protobuf.Timestamp
-	9,  // 2: post.v1.Post.updated_at:type_name -> google.protobuf.Timestamp
-	9,  // 3: post.v1.Media.created_at:type_name -> google.protobuf.Timestamp
+	14, // 1: post.v1.Post.created_at:type_name -> google.protobuf.Timestamp
+	14, // 2: post.v1.Post.updated_at:type_name -> google.protobuf.Timestamp
+	14, // 3: post.v1.Media.created_at:type_name -> google.protobuf.Timestamp
 	3,  // 4: post.v1.CreatePostRequest.media:type_name -> post.v1.MediaInput
-	9,  // 5: post.v1.ListPostsRequest.created_after:type_name -> google.protobuf.Timestamp
-	9,  // 6: post.v1.ListPostsRequest.created_before:type_name -> google.protobuf.Timestamp
+	14, // 5: post.v1.ListPostsRequest.created_after:type_name -> google.protobuf.Timestamp
+	14, // 6: post.v1.ListPostsRequest.created_before:type_name -> google.protobuf.Timestamp
 	0,  // 7: post.v1.ListPostsResponse.posts:type_name -> post.v1.Post
-	3,  // 8: post.v1.UpdatePostRequest.media:type_name -> post.v1.MediaInput
-	2,  // 9: post.v1.PostService.CreatePost:input_type -> post.v1.CreatePostRequest
-	4,  // 10: post.v1.PostService.GetPost:input_type -> post.v1.GetPostRequest
-	5,  // 11: post.v1.PostService.ListPosts:input_type -> post.v1.ListPostsRequest
-	7,  // 12: post.v1.PostService.UpdatePost:input_type -> post.v1.UpdatePostRequest
-	8,  // 13: post.v1.PostService.DeletePost:input_type -> post.v1.DeletePostRequest
-	0,  // 14: post.v1.PostService.CreatePost:output_type -> post.v1.Post
-	0,  // 15: post.v1.PostService.GetPost:output_type -> post.v1.Post
-	6,  // 16: post.v1.PostService.ListPosts:output_type -> post.v1.ListPostsResponse
-	0,  // 17: post.v1.PostService.UpdatePost:output_type -> post.v1.Post
-	10, // 18: post.v1.PostService.DeletePost:output_type -> google.protobuf.Empty
-	14, // [14:19] is the sub-list for method output_type
-	9,  // [9:14] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	8,  // 8: post.v1.ListPostsByAuthorsRequest.before:type_name -> post.v1.PostCursor
+	14, // 9: post.v1.PostCursor.created_at:type_name -> google.protobuf.Timestamp
+	10, // 10: post.v1.ListPostsByAuthorsResponse.posts:type_name -> post.v1.FeedPost
+	8,  // 11: post.v1.ListPostsByAuthorsResponse.next_cursor:type_name -> post.v1.PostCursor
+	0,  // 12: post.v1.FeedPost.post:type_name -> post.v1.Post
+	11, // 13: post.v1.FeedPost.author:type_name -> post.v1.PostAuthor
+	3,  // 14: post.v1.UpdatePostRequest.media:type_name -> post.v1.MediaInput
+	2,  // 15: post.v1.PostService.CreatePost:input_type -> post.v1.CreatePostRequest
+	4,  // 16: post.v1.PostService.GetPost:input_type -> post.v1.GetPostRequest
+	5,  // 17: post.v1.PostService.ListPosts:input_type -> post.v1.ListPostsRequest
+	7,  // 18: post.v1.PostService.ListPostsByAuthors:input_type -> post.v1.ListPostsByAuthorsRequest
+	12, // 19: post.v1.PostService.UpdatePost:input_type -> post.v1.UpdatePostRequest
+	13, // 20: post.v1.PostService.DeletePost:input_type -> post.v1.DeletePostRequest
+	0,  // 21: post.v1.PostService.CreatePost:output_type -> post.v1.Post
+	0,  // 22: post.v1.PostService.GetPost:output_type -> post.v1.Post
+	6,  // 23: post.v1.PostService.ListPosts:output_type -> post.v1.ListPostsResponse
+	9,  // 24: post.v1.PostService.ListPostsByAuthors:output_type -> post.v1.ListPostsByAuthorsResponse
+	0,  // 25: post.v1.PostService.UpdatePost:output_type -> post.v1.Post
+	15, // 26: post.v1.PostService.DeletePost:output_type -> google.protobuf.Empty
+	21, // [21:27] is the sub-list for method output_type
+	15, // [15:21] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_post_post_proto_init() }
@@ -778,13 +1100,14 @@ func file_post_post_proto_init() {
 	if File_post_post_proto != nil {
 		return
 	}
+	file_post_post_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_post_post_proto_rawDesc), len(file_post_post_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
