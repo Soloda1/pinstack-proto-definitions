@@ -25,15 +25,17 @@ const (
 
 // Post message definition
 type Post struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	AuthorId      int64                  `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
-	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
-	Tags          []string               `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
-	Media         []*Media               `protobuf:"bytes,6,rep,name=media,proto3" json:"media,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Id        int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	AuthorId  int64                  `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	Title     string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Content   string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Tags      []string               `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
+	Media     []*Media               `protobuf:"bytes,6,rep,name=media,proto3" json:"media,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// Set on post reads, including when the count is zero.
+	LikesCount    *int64 `protobuf:"varint,9,opt,name=likes_count,json=likesCount,proto3,oneof" json:"likes_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -122,6 +124,13 @@ func (x *Post) GetUpdatedAt() *timestamppb.Timestamp {
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *Post) GetLikesCount() int64 {
+	if x != nil && x.LikesCount != nil {
+		return *x.LikesCount
+	}
+	return 0
 }
 
 // Media message definition
@@ -525,7 +534,9 @@ type ListPostsByAuthorsRequest struct {
 	// Number of posts to return, from 1 to 100.
 	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	// Omit for the first page. Later pages exclude this position.
-	Before        *PostCursor `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
+	Before *PostCursor `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
+	// Omit when the caller does not need the viewer's like state.
+	ViewerId      *int64 `protobuf:"varint,4,opt,name=viewer_id,json=viewerId,proto3,oneof" json:"viewer_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -579,6 +590,13 @@ func (x *ListPostsByAuthorsRequest) GetBefore() *PostCursor {
 		return x.Before
 	}
 	return nil
+}
+
+func (x *ListPostsByAuthorsRequest) GetViewerId() int64 {
+	if x != nil && x.ViewerId != nil {
+		return *x.ViewerId
+	}
+	return 0
 }
 
 // Position in descending (created_at, post_id) order.
@@ -691,7 +709,9 @@ type FeedPost struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Post  *Post                  `protobuf:"bytes,1,opt,name=post,proto3" json:"post,omitempty"`
 	// Omitted when the author's profile does not exist.
-	Author        *PostAuthor `protobuf:"bytes,2,opt,name=author,proto3" json:"author,omitempty"`
+	Author *PostAuthor `protobuf:"bytes,2,opt,name=author,proto3" json:"author,omitempty"`
+	// Set to true or false when the request specifies a viewer.
+	LikedByMe     *bool `protobuf:"varint,3,opt,name=liked_by_me,json=likedByMe,proto3,oneof" json:"liked_by_me,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -738,6 +758,13 @@ func (x *FeedPost) GetAuthor() *PostAuthor {
 		return x.Author
 	}
 	return nil
+}
+
+func (x *FeedPost) GetLikedByMe() bool {
+	if x != nil && x.LikedByMe != nil {
+		return *x.LikedByMe
+	}
+	return false
 }
 
 type PostAuthor struct {
@@ -1390,11 +1417,117 @@ func (x *DeleteCommentRequest) GetAuthorId() int64 {
 	return 0
 }
 
+// Requests for the authenticated user's like on one post.
+type PostLikeRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	PostId int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	// Authenticated actor supplied by the gateway.
+	UserId        int64 `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PostLikeRequest) Reset() {
+	*x = PostLikeRequest{}
+	mi := &file_post_post_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostLikeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostLikeRequest) ProtoMessage() {}
+
+func (x *PostLikeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostLikeRequest.ProtoReflect.Descriptor instead.
+func (*PostLikeRequest) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *PostLikeRequest) GetPostId() int64 {
+	if x != nil {
+		return x.PostId
+	}
+	return 0
+}
+
+func (x *PostLikeRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type PostLikeSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LikesCount    int64                  `protobuf:"varint,1,opt,name=likes_count,json=likesCount,proto3" json:"likes_count,omitempty"`
+	LikedByMe     bool                   `protobuf:"varint,2,opt,name=liked_by_me,json=likedByMe,proto3" json:"liked_by_me,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PostLikeSummary) Reset() {
+	*x = PostLikeSummary{}
+	mi := &file_post_post_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostLikeSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostLikeSummary) ProtoMessage() {}
+
+func (x *PostLikeSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_post_post_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostLikeSummary.ProtoReflect.Descriptor instead.
+func (*PostLikeSummary) Descriptor() ([]byte, []int) {
+	return file_post_post_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *PostLikeSummary) GetLikesCount() int64 {
+	if x != nil {
+		return x.LikesCount
+	}
+	return 0
+}
+
+func (x *PostLikeSummary) GetLikedByMe() bool {
+	if x != nil {
+		return x.LikedByMe
+	}
+	return false
+}
+
 var File_post_post_proto protoreflect.FileDescriptor
 
 const file_post_post_proto_rawDesc = "" +
 	"\n" +
-	"\x0fpost/post.proto\x12\apost.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\"\x93\x02\n" +
+	"\x0fpost/post.proto\x12\apost.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\"\xc9\x02\n" +
 	"\x04Post\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1b\n" +
 	"\tauthor_id\x18\x02 \x01(\x03R\bauthorId\x12\x14\n" +
@@ -1405,7 +1538,10 @@ const file_post_post_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x94\x01\n" +
+	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12$\n" +
+	"\vlikes_count\x18\t \x01(\x03H\x00R\n" +
+	"likesCount\x88\x01\x01B\x0e\n" +
+	"\f_likes_count\"\x94\x01\n" +
 	"\x05Media\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x10\n" +
 	"\x03url\x18\x02 \x01(\tR\x03url\x12\x12\n" +
@@ -1435,12 +1571,15 @@ const file_post_post_proto_rawDesc = "" +
 	"\x05limit\x18\x06 \x01(\x05R\x05limit\"N\n" +
 	"\x11ListPostsResponse\x12#\n" +
 	"\x05posts\x18\x01 \x03(\v2\r.post.v1.PostR\x05posts\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"}\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xad\x01\n" +
 	"\x19ListPostsByAuthorsRequest\x12\x1d\n" +
 	"\n" +
 	"author_ids\x18\x01 \x03(\x03R\tauthorIds\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12+\n" +
-	"\x06before\x18\x03 \x01(\v2\x13.post.v1.PostCursorR\x06before\"`\n" +
+	"\x06before\x18\x03 \x01(\v2\x13.post.v1.PostCursorR\x06before\x12 \n" +
+	"\tviewer_id\x18\x04 \x01(\x03H\x00R\bviewerId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_viewer_id\"`\n" +
 	"\n" +
 	"PostCursor\x129\n" +
 	"\n" +
@@ -1449,10 +1588,12 @@ const file_post_post_proto_rawDesc = "" +
 	"\x1aListPostsByAuthorsResponse\x12'\n" +
 	"\x05posts\x18\x01 \x03(\v2\x11.post.v1.FeedPostR\x05posts\x124\n" +
 	"\vnext_cursor\x18\x02 \x01(\v2\x13.post.v1.PostCursorR\n" +
-	"nextCursor\"Z\n" +
+	"nextCursor\"\x8f\x01\n" +
 	"\bFeedPost\x12!\n" +
 	"\x04post\x18\x01 \x01(\v2\r.post.v1.PostR\x04post\x12+\n" +
-	"\x06author\x18\x02 \x01(\v2\x13.post.v1.PostAuthorR\x06author\"\x8b\x01\n" +
+	"\x06author\x18\x02 \x01(\v2\x13.post.v1.PostAuthorR\x06author\x12#\n" +
+	"\vliked_by_me\x18\x03 \x01(\bH\x00R\tlikedByMe\x88\x01\x01B\x0e\n" +
+	"\f_liked_by_me\"\x8b\x01\n" +
 	"\n" +
 	"PostAuthor\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12 \n" +
@@ -1509,7 +1650,14 @@ const file_post_post_proto_rawDesc = "" +
 	"\apost_id\x18\x01 \x01(\x03R\x06postId\x12\x1d\n" +
 	"\n" +
 	"comment_id\x18\x02 \x01(\x03R\tcommentId\x12\x1b\n" +
-	"\tauthor_id\x18\x03 \x01(\x03R\bauthorId2\xc4\x05\n" +
+	"\tauthor_id\x18\x03 \x01(\x03R\bauthorId\"C\n" +
+	"\x0fPostLikeRequest\x12\x17\n" +
+	"\apost_id\x18\x01 \x01(\x03R\x06postId\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\x03R\x06userId\"R\n" +
+	"\x0fPostLikeSummary\x12\x1f\n" +
+	"\vlikes_count\x18\x01 \x01(\x03R\n" +
+	"likesCount\x12\x1e\n" +
+	"\vliked_by_me\x18\x02 \x01(\bR\tlikedByMe2\x92\a\n" +
 	"\vPostService\x129\n" +
 	"\n" +
 	"CreatePost\x12\x1a.post.v1.CreatePostRequest\x1a\r.post.v1.Post\"\x00\x123\n" +
@@ -1523,7 +1671,10 @@ const file_post_post_proto_rawDesc = "" +
 	"\rCreateComment\x12\x1d.post.v1.CreateCommentRequest\x1a\x10.post.v1.Comment\"\x00\x12M\n" +
 	"\fListComments\x12\x1c.post.v1.ListCommentsRequest\x1a\x1d.post.v1.ListCommentsResponse\"\x00\x12B\n" +
 	"\rUpdateComment\x12\x1d.post.v1.UpdateCommentRequest\x1a\x10.post.v1.Comment\"\x00\x12H\n" +
-	"\rDeleteComment\x12\x1d.post.v1.DeleteCommentRequest\x1a\x16.google.protobuf.Empty\"\x00B+Z)pinstack-proto-definitions/post/v1;postv1b\x06proto3"
+	"\rDeleteComment\x12\x1d.post.v1.DeleteCommentRequest\x1a\x16.google.protobuf.Empty\"\x00\x12A\n" +
+	"\vSetPostLike\x12\x18.post.v1.PostLikeRequest\x1a\x16.google.protobuf.Empty\"\x00\x12D\n" +
+	"\x0eRemovePostLike\x12\x18.post.v1.PostLikeRequest\x1a\x16.google.protobuf.Empty\"\x00\x12C\n" +
+	"\vGetPostLike\x12\x18.post.v1.PostLikeRequest\x1a\x18.post.v1.PostLikeSummary\"\x00B+Z)pinstack-proto-definitions/post/v1;postv1b\x06proto3"
 
 var (
 	file_post_post_proto_rawDescOnce sync.Once
@@ -1537,7 +1688,7 @@ func file_post_post_proto_rawDescGZIP() []byte {
 	return file_post_post_proto_rawDescData
 }
 
-var file_post_post_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_post_post_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_post_post_proto_goTypes = []any{
 	(*Post)(nil),                       // 0: post.v1.Post
 	(*Media)(nil),                      // 1: post.v1.Media
@@ -1560,29 +1711,31 @@ var file_post_post_proto_goTypes = []any{
 	(*ListCommentsResponse)(nil),       // 18: post.v1.ListCommentsResponse
 	(*UpdateCommentRequest)(nil),       // 19: post.v1.UpdateCommentRequest
 	(*DeleteCommentRequest)(nil),       // 20: post.v1.DeleteCommentRequest
-	(*timestamppb.Timestamp)(nil),      // 21: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),              // 22: google.protobuf.Empty
+	(*PostLikeRequest)(nil),            // 21: post.v1.PostLikeRequest
+	(*PostLikeSummary)(nil),            // 22: post.v1.PostLikeSummary
+	(*timestamppb.Timestamp)(nil),      // 23: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),              // 24: google.protobuf.Empty
 }
 var file_post_post_proto_depIdxs = []int32{
 	1,  // 0: post.v1.Post.media:type_name -> post.v1.Media
-	21, // 1: post.v1.Post.created_at:type_name -> google.protobuf.Timestamp
-	21, // 2: post.v1.Post.updated_at:type_name -> google.protobuf.Timestamp
-	21, // 3: post.v1.Media.created_at:type_name -> google.protobuf.Timestamp
+	23, // 1: post.v1.Post.created_at:type_name -> google.protobuf.Timestamp
+	23, // 2: post.v1.Post.updated_at:type_name -> google.protobuf.Timestamp
+	23, // 3: post.v1.Media.created_at:type_name -> google.protobuf.Timestamp
 	3,  // 4: post.v1.CreatePostRequest.media:type_name -> post.v1.MediaInput
-	21, // 5: post.v1.ListPostsRequest.created_after:type_name -> google.protobuf.Timestamp
-	21, // 6: post.v1.ListPostsRequest.created_before:type_name -> google.protobuf.Timestamp
+	23, // 5: post.v1.ListPostsRequest.created_after:type_name -> google.protobuf.Timestamp
+	23, // 6: post.v1.ListPostsRequest.created_before:type_name -> google.protobuf.Timestamp
 	0,  // 7: post.v1.ListPostsResponse.posts:type_name -> post.v1.Post
 	8,  // 8: post.v1.ListPostsByAuthorsRequest.before:type_name -> post.v1.PostCursor
-	21, // 9: post.v1.PostCursor.created_at:type_name -> google.protobuf.Timestamp
+	23, // 9: post.v1.PostCursor.created_at:type_name -> google.protobuf.Timestamp
 	10, // 10: post.v1.ListPostsByAuthorsResponse.posts:type_name -> post.v1.FeedPost
 	8,  // 11: post.v1.ListPostsByAuthorsResponse.next_cursor:type_name -> post.v1.PostCursor
 	0,  // 12: post.v1.FeedPost.post:type_name -> post.v1.Post
 	11, // 13: post.v1.FeedPost.author:type_name -> post.v1.PostAuthor
 	3,  // 14: post.v1.UpdatePostRequest.media:type_name -> post.v1.MediaInput
-	21, // 15: post.v1.Comment.created_at:type_name -> google.protobuf.Timestamp
-	21, // 16: post.v1.Comment.updated_at:type_name -> google.protobuf.Timestamp
+	23, // 15: post.v1.Comment.created_at:type_name -> google.protobuf.Timestamp
+	23, // 16: post.v1.Comment.updated_at:type_name -> google.protobuf.Timestamp
 	17, // 17: post.v1.ListCommentsRequest.before:type_name -> post.v1.CommentCursor
-	21, // 18: post.v1.CommentCursor.created_at:type_name -> google.protobuf.Timestamp
+	23, // 18: post.v1.CommentCursor.created_at:type_name -> google.protobuf.Timestamp
 	14, // 19: post.v1.ListCommentsResponse.comments:type_name -> post.v1.Comment
 	17, // 20: post.v1.ListCommentsResponse.next_cursor:type_name -> post.v1.CommentCursor
 	2,  // 21: post.v1.PostService.CreatePost:input_type -> post.v1.CreatePostRequest
@@ -1595,18 +1748,24 @@ var file_post_post_proto_depIdxs = []int32{
 	16, // 28: post.v1.PostService.ListComments:input_type -> post.v1.ListCommentsRequest
 	19, // 29: post.v1.PostService.UpdateComment:input_type -> post.v1.UpdateCommentRequest
 	20, // 30: post.v1.PostService.DeleteComment:input_type -> post.v1.DeleteCommentRequest
-	0,  // 31: post.v1.PostService.CreatePost:output_type -> post.v1.Post
-	0,  // 32: post.v1.PostService.GetPost:output_type -> post.v1.Post
-	6,  // 33: post.v1.PostService.ListPosts:output_type -> post.v1.ListPostsResponse
-	9,  // 34: post.v1.PostService.ListPostsByAuthors:output_type -> post.v1.ListPostsByAuthorsResponse
-	0,  // 35: post.v1.PostService.UpdatePost:output_type -> post.v1.Post
-	22, // 36: post.v1.PostService.DeletePost:output_type -> google.protobuf.Empty
-	14, // 37: post.v1.PostService.CreateComment:output_type -> post.v1.Comment
-	18, // 38: post.v1.PostService.ListComments:output_type -> post.v1.ListCommentsResponse
-	14, // 39: post.v1.PostService.UpdateComment:output_type -> post.v1.Comment
-	22, // 40: post.v1.PostService.DeleteComment:output_type -> google.protobuf.Empty
-	31, // [31:41] is the sub-list for method output_type
-	21, // [21:31] is the sub-list for method input_type
+	21, // 31: post.v1.PostService.SetPostLike:input_type -> post.v1.PostLikeRequest
+	21, // 32: post.v1.PostService.RemovePostLike:input_type -> post.v1.PostLikeRequest
+	21, // 33: post.v1.PostService.GetPostLike:input_type -> post.v1.PostLikeRequest
+	0,  // 34: post.v1.PostService.CreatePost:output_type -> post.v1.Post
+	0,  // 35: post.v1.PostService.GetPost:output_type -> post.v1.Post
+	6,  // 36: post.v1.PostService.ListPosts:output_type -> post.v1.ListPostsResponse
+	9,  // 37: post.v1.PostService.ListPostsByAuthors:output_type -> post.v1.ListPostsByAuthorsResponse
+	0,  // 38: post.v1.PostService.UpdatePost:output_type -> post.v1.Post
+	24, // 39: post.v1.PostService.DeletePost:output_type -> google.protobuf.Empty
+	14, // 40: post.v1.PostService.CreateComment:output_type -> post.v1.Comment
+	18, // 41: post.v1.PostService.ListComments:output_type -> post.v1.ListCommentsResponse
+	14, // 42: post.v1.PostService.UpdateComment:output_type -> post.v1.Comment
+	24, // 43: post.v1.PostService.DeleteComment:output_type -> google.protobuf.Empty
+	24, // 44: post.v1.PostService.SetPostLike:output_type -> google.protobuf.Empty
+	24, // 45: post.v1.PostService.RemovePostLike:output_type -> google.protobuf.Empty
+	22, // 46: post.v1.PostService.GetPostLike:output_type -> post.v1.PostLikeSummary
+	34, // [34:47] is the sub-list for method output_type
+	21, // [21:34] is the sub-list for method input_type
 	21, // [21:21] is the sub-list for extension type_name
 	21, // [21:21] is the sub-list for extension extendee
 	0,  // [0:21] is the sub-list for field type_name
@@ -1617,6 +1776,9 @@ func file_post_post_proto_init() {
 	if File_post_post_proto != nil {
 		return
 	}
+	file_post_post_proto_msgTypes[0].OneofWrappers = []any{}
+	file_post_post_proto_msgTypes[7].OneofWrappers = []any{}
+	file_post_post_proto_msgTypes[10].OneofWrappers = []any{}
 	file_post_post_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1624,7 +1786,7 @@ func file_post_post_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_post_post_proto_rawDesc), len(file_post_post_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

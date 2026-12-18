@@ -30,6 +30,9 @@ const (
 	PostService_ListComments_FullMethodName       = "/post.v1.PostService/ListComments"
 	PostService_UpdateComment_FullMethodName      = "/post.v1.PostService/UpdateComment"
 	PostService_DeleteComment_FullMethodName      = "/post.v1.PostService/DeleteComment"
+	PostService_SetPostLike_FullMethodName        = "/post.v1.PostService/SetPostLike"
+	PostService_RemovePostLike_FullMethodName     = "/post.v1.PostService/RemovePostLike"
+	PostService_GetPostLike_FullMethodName        = "/post.v1.PostService/GetPostLike"
 )
 
 // PostServiceClient is the client API for PostService service.
@@ -48,6 +51,9 @@ type PostServiceClient interface {
 	ListComments(ctx context.Context, in *ListCommentsRequest, opts ...grpc.CallOption) (*ListCommentsResponse, error)
 	UpdateComment(ctx context.Context, in *UpdateCommentRequest, opts ...grpc.CallOption) (*Comment, error)
 	DeleteComment(ctx context.Context, in *DeleteCommentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	SetPostLike(ctx context.Context, in *PostLikeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	RemovePostLike(ctx context.Context, in *PostLikeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	GetPostLike(ctx context.Context, in *PostLikeRequest, opts ...grpc.CallOption) (*PostLikeSummary, error)
 }
 
 type postServiceClient struct {
@@ -158,6 +164,36 @@ func (c *postServiceClient) DeleteComment(ctx context.Context, in *DeleteComment
 	return out, nil
 }
 
+func (c *postServiceClient) SetPostLike(ctx context.Context, in *PostLikeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, PostService_SetPostLike_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *postServiceClient) RemovePostLike(ctx context.Context, in *PostLikeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, PostService_RemovePostLike_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *postServiceClient) GetPostLike(ctx context.Context, in *PostLikeRequest, opts ...grpc.CallOption) (*PostLikeSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PostLikeSummary)
+	err := c.cc.Invoke(ctx, PostService_GetPostLike_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PostServiceServer is the server API for PostService service.
 // All implementations must embed UnimplementedPostServiceServer
 // for forward compatibility.
@@ -174,6 +210,9 @@ type PostServiceServer interface {
 	ListComments(context.Context, *ListCommentsRequest) (*ListCommentsResponse, error)
 	UpdateComment(context.Context, *UpdateCommentRequest) (*Comment, error)
 	DeleteComment(context.Context, *DeleteCommentRequest) (*emptypb.Empty, error)
+	SetPostLike(context.Context, *PostLikeRequest) (*emptypb.Empty, error)
+	RemovePostLike(context.Context, *PostLikeRequest) (*emptypb.Empty, error)
+	GetPostLike(context.Context, *PostLikeRequest) (*PostLikeSummary, error)
 	mustEmbedUnimplementedPostServiceServer()
 }
 
@@ -213,6 +252,15 @@ func (UnimplementedPostServiceServer) UpdateComment(context.Context, *UpdateComm
 }
 func (UnimplementedPostServiceServer) DeleteComment(context.Context, *DeleteCommentRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteComment not implemented")
+}
+func (UnimplementedPostServiceServer) SetPostLike(context.Context, *PostLikeRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetPostLike not implemented")
+}
+func (UnimplementedPostServiceServer) RemovePostLike(context.Context, *PostLikeRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemovePostLike not implemented")
+}
+func (UnimplementedPostServiceServer) GetPostLike(context.Context, *PostLikeRequest) (*PostLikeSummary, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPostLike not implemented")
 }
 func (UnimplementedPostServiceServer) mustEmbedUnimplementedPostServiceServer() {}
 func (UnimplementedPostServiceServer) testEmbeddedByValue()                     {}
@@ -415,6 +463,60 @@ func _PostService_DeleteComment_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PostService_SetPostLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PostLikeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PostServiceServer).SetPostLike(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PostService_SetPostLike_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PostServiceServer).SetPostLike(ctx, req.(*PostLikeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PostService_RemovePostLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PostLikeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PostServiceServer).RemovePostLike(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PostService_RemovePostLike_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PostServiceServer).RemovePostLike(ctx, req.(*PostLikeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PostService_GetPostLike_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PostLikeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PostServiceServer).GetPostLike(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PostService_GetPostLike_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PostServiceServer).GetPostLike(ctx, req.(*PostLikeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PostService_ServiceDesc is the grpc.ServiceDesc for PostService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -461,6 +563,18 @@ var PostService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteComment",
 			Handler:    _PostService_DeleteComment_Handler,
+		},
+		{
+			MethodName: "SetPostLike",
+			Handler:    _PostService_SetPostLike_Handler,
+		},
+		{
+			MethodName: "RemovePostLike",
+			Handler:    _PostService_RemovePostLike_Handler,
+		},
+		{
+			MethodName: "GetPostLike",
+			Handler:    _PostService_GetPostLike_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
