@@ -58,14 +58,11 @@ message GetFolloweesResponse {
 
 message ListFolloweeIDsRequest {
   int64 follower_id = 1;
-  // Use 0 for the first page. Subsequent pages only include IDs greater than this value.
   int64 after_followee_id = 2;
-  // Number of IDs to return, from 1 to 100.
   int32 limit = 3;
 }
 
 message ListFolloweeIDsResponse {
   repeated int64 followee_ids = 1;
-  // Continue after this ID. Zero means there are no more pages.
   int64 next_after_followee_id = 2;
 }

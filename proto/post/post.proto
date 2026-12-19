@@ -34,7 +34,6 @@ message Post {
   repeated Media media = 6;
   google.protobuf.Timestamp created_at = 7;
   google.protobuf.Timestamp updated_at = 8;
-  // Set on post reads, including when the count is zero.
   optional int64 likes_count = 9;
 }
 
@@ -81,17 +80,12 @@ message ListPostsResponse {
 }
 
 message ListPostsByAuthorsRequest {
-  // An empty list selects no posts.
   repeated int64 author_ids = 1;
-  // Number of posts to return, from 1 to 100.
   int32 limit = 2;
-  // Omit for the first page. Later pages exclude this position.
   PostCursor before = 3;
-  // Omit when the caller does not need the viewer's like state.
   optional int64 viewer_id = 4;
 }
 
-// Position in descending (created_at, post_id) order.
 message PostCursor {
   google.protobuf.Timestamp created_at = 1;
   int64 post_id = 2;
@@ -99,15 +93,12 @@ message PostCursor {
 
 message ListPostsByAuthorsResponse {
   repeated FeedPost posts = 1;
-  // Omitted on the last page.
   PostCursor next_cursor = 2;
 }
 
 message FeedPost {
   Post post = 1;
-  // Omitted when the author's profile does not exist.
   PostAuthor author = 2;
-  // Set to true or false when the request specifies a viewer.
   optional bool liked_by_me = 3;
 }
 
@@ -131,7 +122,6 @@ message DeletePostRequest {
   int64 id = 2;
 }
 
-// Plain-text comment on an existing post.
 message Comment {
   int64 id = 1;
   int64 post_id = 2;
@@ -143,21 +133,16 @@ message Comment {
 
 message CreateCommentRequest {
   int64 post_id = 1;
-  // Authenticated actor supplied by the gateway.
   int64 author_id = 2;
-  // From 1 to 2000 Unicode code points after trimming surrounding whitespace.
   string content = 3;
 }
 
 message ListCommentsRequest {
   int64 post_id = 1;
-  // Number of comments to return, from 1 to 100.
   int32 limit = 2;
-  // Omit for the first page. Later pages exclude this position.
   CommentCursor before = 3;
 }
 
-// Position in descending (created_at, comment_id) order within one post.
 message CommentCursor {
   google.protobuf.Timestamp created_at = 1;
   int64 comment_id = 2;
@@ -166,30 +151,24 @@ message CommentCursor {
 
 message ListCommentsResponse {
   repeated Comment comments = 1;
-  // Omitted on the last page.
   CommentCursor next_cursor = 2;
 }
 
 message UpdateCommentRequest {
   int64 post_id = 1;
   int64 comment_id = 2;
-  // Authenticated actor supplied by the gateway.
   int64 author_id = 3;
-  // From 1 to 2000 Unicode code points after trimming surrounding whitespace.
   string content = 4;
 }
 
 message DeleteCommentRequest {
   int64 post_id = 1;
   int64 comment_id = 2;
-  // Authenticated actor supplied by the gateway.
   int64 author_id = 3;
 }
 
-// Requests for the authenticated user's like on one post.
 message PostLikeRequest {
   int64 post_id = 1;
-  // Authenticated actor supplied by the gateway.
   int64 user_id = 2;
 }
 

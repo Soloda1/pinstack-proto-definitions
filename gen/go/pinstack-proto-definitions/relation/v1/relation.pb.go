@@ -482,14 +482,12 @@ func (x *GetFolloweesResponse) GetTotal() int64 {
 }
 
 type ListFolloweeIDsRequest struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	FollowerId int64                  `protobuf:"varint,1,opt,name=follower_id,json=followerId,proto3" json:"follower_id,omitempty"`
-	// Use 0 for the first page. Subsequent pages only include IDs greater than this value.
-	AfterFolloweeId int64 `protobuf:"varint,2,opt,name=after_followee_id,json=afterFolloweeId,proto3" json:"after_followee_id,omitempty"`
-	// Number of IDs to return, from 1 to 100.
-	Limit         int32 `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	FollowerId      int64                  `protobuf:"varint,1,opt,name=follower_id,json=followerId,proto3" json:"follower_id,omitempty"`
+	AfterFolloweeId int64                  `protobuf:"varint,2,opt,name=after_followee_id,json=afterFolloweeId,proto3" json:"after_followee_id,omitempty"`
+	Limit           int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ListFolloweeIDsRequest) Reset() {
@@ -544,10 +542,9 @@ func (x *ListFolloweeIDsRequest) GetLimit() int32 {
 }
 
 type ListFolloweeIDsResponse struct {
-	state       protoimpl.MessageState `protogen:"open.v1"`
-	FolloweeIds []int64                `protobuf:"varint,1,rep,packed,name=followee_ids,json=followeeIds,proto3" json:"followee_ids,omitempty"`
-	// Continue after this ID. Zero means there are no more pages.
-	NextAfterFolloweeId int64 `protobuf:"varint,2,opt,name=next_after_followee_id,json=nextAfterFolloweeId,proto3" json:"next_after_followee_id,omitempty"`
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	FolloweeIds         []int64                `protobuf:"varint,1,rep,packed,name=followee_ids,json=followeeIds,proto3" json:"followee_ids,omitempty"`
+	NextAfterFolloweeId int64                  `protobuf:"varint,2,opt,name=next_after_followee_id,json=nextAfterFolloweeId,proto3" json:"next_after_followee_id,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }

@@ -25,17 +25,16 @@ const (
 
 // Post message definition
 type Post struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	Id        int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	AuthorId  int64                  `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
-	Title     string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Content   string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
-	Tags      []string               `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
-	Media     []*Media               `protobuf:"bytes,6,rep,name=media,proto3" json:"media,omitempty"`
-	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	// Set on post reads, including when the count is zero.
-	LikesCount    *int64 `protobuf:"varint,9,opt,name=likes_count,json=likesCount,proto3,oneof" json:"likes_count,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	AuthorId      int64                  `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Tags          []string               `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
+	Media         []*Media               `protobuf:"bytes,6,rep,name=media,proto3" json:"media,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	LikesCount    *int64                 `protobuf:"varint,9,opt,name=likes_count,json=likesCount,proto3,oneof" json:"likes_count,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -528,15 +527,11 @@ func (x *ListPostsResponse) GetTotal() int64 {
 }
 
 type ListPostsByAuthorsRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// An empty list selects no posts.
-	AuthorIds []int64 `protobuf:"varint,1,rep,packed,name=author_ids,json=authorIds,proto3" json:"author_ids,omitempty"`
-	// Number of posts to return, from 1 to 100.
-	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	// Omit for the first page. Later pages exclude this position.
-	Before *PostCursor `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
-	// Omit when the caller does not need the viewer's like state.
-	ViewerId      *int64 `protobuf:"varint,4,opt,name=viewer_id,json=viewerId,proto3,oneof" json:"viewer_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AuthorIds     []int64                `protobuf:"varint,1,rep,packed,name=author_ids,json=authorIds,proto3" json:"author_ids,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Before        *PostCursor            `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
+	ViewerId      *int64                 `protobuf:"varint,4,opt,name=viewer_id,json=viewerId,proto3,oneof" json:"viewer_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -599,7 +594,6 @@ func (x *ListPostsByAuthorsRequest) GetViewerId() int64 {
 	return 0
 }
 
-// Position in descending (created_at, post_id) order.
 type PostCursor struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
@@ -653,10 +647,9 @@ func (x *PostCursor) GetPostId() int64 {
 }
 
 type ListPostsByAuthorsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Posts []*FeedPost            `protobuf:"bytes,1,rep,name=posts,proto3" json:"posts,omitempty"`
-	// Omitted on the last page.
-	NextCursor    *PostCursor `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Posts         []*FeedPost            `protobuf:"bytes,1,rep,name=posts,proto3" json:"posts,omitempty"`
+	NextCursor    *PostCursor            `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -706,12 +699,10 @@ func (x *ListPostsByAuthorsResponse) GetNextCursor() *PostCursor {
 }
 
 type FeedPost struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	Post  *Post                  `protobuf:"bytes,1,opt,name=post,proto3" json:"post,omitempty"`
-	// Omitted when the author's profile does not exist.
-	Author *PostAuthor `protobuf:"bytes,2,opt,name=author,proto3" json:"author,omitempty"`
-	// Set to true or false when the request specifies a viewer.
-	LikedByMe     *bool `protobuf:"varint,3,opt,name=liked_by_me,json=likedByMe,proto3,oneof" json:"liked_by_me,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Post          *Post                  `protobuf:"bytes,1,opt,name=post,proto3" json:"post,omitempty"`
+	Author        *PostAuthor            `protobuf:"bytes,2,opt,name=author,proto3" json:"author,omitempty"`
+	LikedByMe     *bool                  `protobuf:"varint,3,opt,name=liked_by_me,json=likedByMe,proto3,oneof" json:"liked_by_me,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -963,7 +954,6 @@ func (x *DeletePostRequest) GetId() int64 {
 	return 0
 }
 
-// Plain-text comment on an existing post.
 type Comment struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1049,12 +1039,10 @@ func (x *Comment) GetUpdatedAt() *timestamppb.Timestamp {
 }
 
 type CreateCommentRequest struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	PostId int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
-	// Authenticated actor supplied by the gateway.
-	AuthorId int64 `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
-	// From 1 to 2000 Unicode code points after trimming surrounding whitespace.
-	Content       string `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PostId        int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	AuthorId      int64                  `protobuf:"varint,2,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	Content       string                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1111,12 +1099,10 @@ func (x *CreateCommentRequest) GetContent() string {
 }
 
 type ListCommentsRequest struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	PostId int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
-	// Number of comments to return, from 1 to 100.
-	Limit int32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	// Omit for the first page. Later pages exclude this position.
-	Before        *CommentCursor `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PostId        int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Before        *CommentCursor         `protobuf:"bytes,3,opt,name=before,proto3" json:"before,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1172,7 +1158,6 @@ func (x *ListCommentsRequest) GetBefore() *CommentCursor {
 	return nil
 }
 
-// Position in descending (created_at, comment_id) order within one post.
 type CommentCursor struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
@@ -1234,10 +1219,9 @@ func (x *CommentCursor) GetPostId() int64 {
 }
 
 type ListCommentsResponse struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Comments []*Comment             `protobuf:"bytes,1,rep,name=comments,proto3" json:"comments,omitempty"`
-	// Omitted on the last page.
-	NextCursor    *CommentCursor `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Comments      []*Comment             `protobuf:"bytes,1,rep,name=comments,proto3" json:"comments,omitempty"`
+	NextCursor    *CommentCursor         `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1287,13 +1271,11 @@ func (x *ListCommentsResponse) GetNextCursor() *CommentCursor {
 }
 
 type UpdateCommentRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	PostId    int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
-	CommentId int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
-	// Authenticated actor supplied by the gateway.
-	AuthorId int64 `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
-	// From 1 to 2000 Unicode code points after trimming surrounding whitespace.
-	Content       string `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PostId        int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	CommentId     int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
+	AuthorId      int64                  `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1357,11 +1339,10 @@ func (x *UpdateCommentRequest) GetContent() string {
 }
 
 type DeleteCommentRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	PostId    int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
-	CommentId int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
-	// Authenticated actor supplied by the gateway.
-	AuthorId      int64 `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PostId        int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	CommentId     int64                  `protobuf:"varint,2,opt,name=comment_id,json=commentId,proto3" json:"comment_id,omitempty"`
+	AuthorId      int64                  `protobuf:"varint,3,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1417,12 +1398,10 @@ func (x *DeleteCommentRequest) GetAuthorId() int64 {
 	return 0
 }
 
-// Requests for the authenticated user's like on one post.
 type PostLikeRequest struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	PostId int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
-	// Authenticated actor supplied by the gateway.
-	UserId        int64 `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PostId        int64                  `protobuf:"varint,1,opt,name=post_id,json=postId,proto3" json:"post_id,omitempty"`
+	UserId        int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
